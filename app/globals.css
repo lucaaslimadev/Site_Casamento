@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf7ef;
+  --foreground: #261d18;
+  --gold: #a67b42;
+  --gold-soft: #d8c19d;
+  --sand: #f4eadc;
+  --stone: #6c5a4c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, sans-serif;
+  text-rendering: geometricPrecision;
+}
+
+::selection {
+  background: #d8c19d;
+  color: #261d18;
+}
+
+.font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.section-padding {
+  padding-block: clamp(5rem, 8vw, 8.5rem);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin-top: 0.95rem;
+  color: #241c17;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.75rem, 7vw, 5.8rem);
+  font-weight: 500;
+  line-height: 0.96;
+}
+
+.section-copy {
+  color: var(--stone);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.9;
+}
+
+.ornament {
+  position: relative;
+  margin-top: 1.45rem;
+  height: 1px;
+  width: 9rem;
+  background: #c7a777;
+}
+
+.ornament::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 0.45rem;
+  width: 0.45rem;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #b1874f;
+}
+
+.nav-link {
+  position: relative;
+  padding-block: 0.35rem;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: right;
+  background: currentColor;
+  transition: transform 220ms ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  min-height: 3.2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.95rem 1.35rem;
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    transform 220ms ease,
+    background 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease;
+}
+
+.button-primary {
+  border: 1px solid #9f7441;
+  background: #9f7441;
+  color: #fffaf3;
+}
+
+.button-primary:hover {
+  transform: translateY(-2px);
+  background: #7d5930;
+}
+
+.button-secondary {
+  border: 1px solid #bfa273;
+  color: #735433;
+}
+
+.button-secondary:hover {
+  transform: translateY(-2px);
+  border-color: #9f7441;
+  background: #fffaf3;
+}
+
+.photo-frame {
+  position: relative;
+  border: 1px solid rgba(164, 124, 68, 0.32);
+  background: #fffaf3;
+  box-shadow: 0 32px 80px rgba(70, 45, 22, 0.14);
+}
+
+.hero-photo {
+  min-height: min(72vh, 760px);
+}
+
+.story-card {
+  position: absolute;
+  overflow: hidden;
+  border: 10px solid #fffaf3;
+  background: #fffaf3;
+  box-shadow: 0 24px 54px rgba(71, 45, 24, 0.16);
+}
+
+.story-card-1 {
+  left: 5%;
+  top: 3%;
+  z-index: 2;
+  height: 22rem;
+  width: min(62vw, 22rem);
+}
+
+.story-card-2 {
+  right: 4%;
+  top: 10%;
+  height: 20rem;
+  width: min(58vw, 20rem);
+}
+
+.story-card-3 {
+  bottom: 5%;
+  left: 14%;
+  z-index: 3;
+  height: 19rem;
+  width: min(58vw, 19rem);
+}
+
+.story-card-4 {
+  bottom: 0;
+  right: 10%;
+  z-index: 4;
+  height: 18rem;
+  width: min(58vw, 20rem);
+}
+
+.detail-card,
+.countdown-card,
+.quota-card,
+.rsvp-form,
+.honeymoon-card {
+  border: 1px solid rgba(166, 123, 66, 0.28);
+  background: rgba(255, 250, 243, 0.72);
+  box-shadow: 0 24px 60px rgba(83, 58, 34, 0.09);
+}
+
+.detail-card {
+  min-height: 15rem;
+  padding: 2rem;
+}
+
+.countdown-card {
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+
+.countdown-card strong {
+  display: block;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  font-weight: 500;
+  line-height: 0.9;
+  color: #261d18;
+}
+
+.countdown-card span {
+  margin-top: 0.9rem;
+  display: block;
+  color: #9a7650;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.gallery-tile {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(166, 123, 66, 0.26);
+  background: #eadcc9;
+  box-shadow: 0 20px 50px rgba(74, 50, 28, 0.1);
+}
+
+.honeymoon-card {
+  overflow: hidden;
+}
+
+.destination-art {
+  position: relative;
+  min-height: 22rem;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 243, 0.25), rgba(244, 234, 220, 0.88)),
+    linear-gradient(135deg, #e7d3b7 0%, #f9f1e6 42%, #bfcdbd 100%);
+}
+
+.sun {
+  position: absolute;
+  right: 14%;
+  top: 15%;
+  height: 7rem;
+  width: 7rem;
+  border-radius: 999px;
+  background: rgba(186, 142, 77, 0.3);
+  box-shadow: 0 0 70px rgba(186, 142, 77, 0.24);
+}
+
+.water {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  border-radius: 50%;
+  background: rgba(92, 132, 124, 0.25);
+}
+
+.water-one {
+  bottom: -4rem;
+  height: 11rem;
+}
+
+.water-two {
+  bottom: -7rem;
+  height: 13rem;
+  background: rgba(166, 123, 66, 0.16);
+}
+
+.quota-card {
+  min-height: 15rem;
+  padding: 1.6rem;
+  transition: border-color 220ms ease;
+}
+
+.quota-card:hover {
+  border-color: rgba(166, 123, 66, 0.55);
+}
+
+.quota-button {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-bottom: 1px solid currentColor;
+  color: #8b6435;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rsvp-form {
+  padding: clamp(1.4rem, 4vw, 2.5rem);
+}
+
+.field span {
+  display: block;
+  margin-bottom: 0.7rem;
+  color: #8b6435;
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 1px solid rgba(166, 123, 66, 0.25);
+  background: rgba(255, 255, 255, 0.55);
+  color: #261d18;
+  outline: none;
+  padding: 1rem 1.05rem;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: rgba(166, 123, 66, 0.75);
+  background: #fff;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.shadow-soft {
+  box-shadow: 0 24px 55px rgba(71, 45, 24, 0.14);
+}
+
+@media (max-width: 767px) {
+  .hero-photo {
+    min-height: 58vh;
+  }
+
+  .story-card {
+    border-width: 7px;
+  }
+
+  .story-card-1 {
+    left: 0;
+    width: 64%;
+  }
+
+  .story-card-2 {
+    right: 0;
+    top: 17%;
+    width: 56%;
+  }
+
+  .story-card-3 {
+    bottom: 15%;
+    left: 4%;
+    width: 58%;
+  }
+
+  .story-card-4 {
+    bottom: 3%;
+    right: 0;
+    width: 57%;
+  }
+}
