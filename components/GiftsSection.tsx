@@ -17,7 +17,6 @@ const featuredGiftIds = [
   "cobertor-coberta-razao",
   "calmantes-dia-casamento",
   "engordar-porquinho",
-  "pagar-oab-noiva",
   "bar-do-noivo"
 ];
 

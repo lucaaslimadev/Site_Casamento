@@ -53,7 +53,7 @@ export const gifts: Gift[] = [
     "primeiro-lugar-fila-buffet",
     "Primeiro lugar na fila do buffet",
     "Um patrocínio estratégico para chegar no salpicão antes dos comentários da tia.",
-    320,
+    900,
     "Experiências",
     "A humorous elegant studio image of a tiny golden queue barrier leading to a luxurious dinner plate, like a VIP buffet pass, playful and refined."
   ),
@@ -69,7 +69,7 @@ export const gifts: Gift[] = [
     "jogo-panelas-moderno",
     "Jogo de panelas moderno",
     "Porque o amor é lindo, mas arroz grudado testa qualquer romance.",
-    780,
+    420,
     "Casa nova",
     "A playful premium studio image of shiny modern pans stacked like luxury jewelry, with one pan wearing a tiny wedding veil made of translucent fabric."
   ),
@@ -122,14 +122,6 @@ export const gifts: Gift[] = [
     "A humorous premium studio image of many neat meal prep containers arranged like a luxury tasting menu, with one container wearing a tiny crown."
   ),
   gift(
-    "pagar-oab-noiva",
-    "Pagar a OAB da noiva",
-    "Um investimento jurídico-emocional para começar o casamento dentro da lei e do amor.",
-    300,
-    "Presentes divertidos",
-    "A funny refined studio image of a golden justice scale holding a tiny heart on one side and a wedding ring on the other, elegant legal humor."
-  ),
-  gift(
     "bar-do-noivo",
     "Patrocinar o bar do noivo",
     "Porque todo grande amor merece um brinde à altura.",
@@ -162,22 +154,6 @@ export const gifts: Gift[] = [
     "A funny refined studio image of a folded white flag made of silk placed on a golden stand, with a tiny heart charm, premium minimal composition."
   ),
   gift(
-    "ar-condicionado-emocional",
-    "Patrocínio do ar-condicionado emocional",
-    "Para manter o clima agradável, inclusive nas DRs.",
-    600,
-    "Presentes divertidos",
-    "A humorous luxury studio image of a small elegant fan blowing tiny paper hearts across a beige background, refined meme product style."
-  ),
-  gift(
-    "lucas-nao-gastar-tech",
-    "Cota 'Lucas não gastar tudo com tecnologia'",
-    "Uma tentativa simbólica de proteger o orçamento familiar dos gadgets.",
-    700,
-    "Presentes divertidos",
-    "A funny premium studio image of a piggy bank wearing tiny headphones and guarding a miniature laptop with a serious expression."
-  ),
-  gift(
     "ifood-pos-casamento",
     "Fundo emergencial do iFood pós-casamento",
     "Para os dias em que cozinhar for apenas uma linda teoria.",
@@ -200,22 +176,6 @@ export const gifts: Gift[] = [
     1600,
     "Presentes divertidos",
     "A premium humorous studio image of a glowing treasure chest with wedding rings and confetti inside, clean elegant off-white background."
-  ),
-  gift(
-    "controle-remoto-paz",
-    "Controle remoto da paz conjugal",
-    "Para pausar discussões e avançar direto para o carinho.",
-    480,
-    "Presentes divertidos",
-    "A funny elegant studio image of a luxury remote control with heart-shaped buttons, displayed like a premium gadget for marital peace."
-  ),
-  gift(
-    "taxa-nao-roncar",
-    "Taxa para o noivo não roncar",
-    "Não garantimos o resultado, mas a intenção é nobre.",
-    520,
-    "Presentes divertidos",
-    "A humorous premium studio image of a tiny pillow wearing earmuffs next to a sleepy moon-shaped charm, soft beige background."
   ),
   gift(
     "curso-entender-noiva",
@@ -248,22 +208,6 @@ export const gifts: Gift[] = [
     300,
     "Experiências",
     "A humorous refined studio image of a golden popcorn bowl wearing a tiny crown and holding a small remote, premium movie night mood, no logos."
-  ),
-  gift(
-    "caixa-ferramentas-do-amor",
-    "Caixa de ferramentas do amor",
-    "Para consertar torneira, cadeira bamba e clima estranho.",
-    680,
-    "Casa nova",
-    "A playful elegant studio image of a small toolbox filled with tiny hearts, a wrench, and a flower, centered on a light neutral background."
-  ),
-  gift(
-    "plano-fuga-supermercado",
-    "Plano de fuga do supermercado caro",
-    "Para sobreviver ao preço do azeite sem perder a dignidade.",
-    440,
-    "Casa nova",
-    "A funny premium studio image of an elegant shopping basket with a tiny escape ladder and one dramatic olive oil bottle on a pedestal."
   ),
   gift(
     "cafe-da-manha-casados",
@@ -322,30 +266,6 @@ export const gifts: Gift[] = [
     "A humorous premium studio image of two fluffy slippers displayed like royal shoes on a small pedestal, with tiny wedding rings nearby."
   ),
   gift(
-    "vela-cheiro-casa-arrumada",
-    "Vela com cheiro de casa arrumada",
-    "Mesmo quando a realidade estiver estrategicamente escondida no quarto.",
-    410,
-    "Casa nova",
-    "A refined funny studio image of an elegant scented candle surrounded by tiny dust clouds politely hiding behind it, soft off-white background."
-  ),
-  gift(
-    "tapete-paz-na-entrada",
-    "Tapete 'deixe os problemas lá fora'",
-    "Para entrar em casa com o pé direito e sem assunto pendente.",
-    460,
-    "Casa nova",
-    "A premium humorous studio image of an elegant doormat with a tiny heart icon and small cartoon-like stress clouds waiting outside the edge."
-  ),
-  gift(
-    "despertador-culto-domingo",
-    "Despertador para não perder o compromisso",
-    "Um toque de realidade para casais que juram dormir só mais cinco minutos.",
-    430,
-    "Presentes divertidos",
-    "A funny elegant studio image of a classic alarm clock wearing a tiny bow tie and looking very serious, centered on a beige background."
-  ),
-  gift(
     "kit-sobrevivencia-sogra",
     "Kit sobrevivência aos almoços de família",
     "Com sorriso bonito, prato cheio e respostas diplomáticas.",
@@ -370,35 +290,11 @@ export const gifts: Gift[] = [
     "A humorous elegant studio image of a sparkling plate relaxing in a tiny lounge chair with bubbles around it, premium clean composition."
   ),
   gift(
-    "drone-fiscal-gastos",
-    "Drone fiscal dos gastos do noivo",
-    "Para monitorar compras suspeitas de tecnologia em tempo real.",
-    1080,
-    "Presentes divertidos",
-    "A funny premium studio image of a tiny elegant drone hovering over a miniature wallet and laptop, playful financial surveillance theme."
-  ),
-  gift(
-    "fundo-azeite-premium",
-    "Fundo soberano do azeite premium",
-    "Porque azeite virou artigo de luxo e casal prevenido vale por dois.",
-    490,
-    "Casa nova",
-    "A humorous luxury studio image of an olive oil bottle displayed like a rare museum artifact under a glass dome, soft champagne background."
-  ),
-  gift(
     "aula-danca-noivos",
     "Aula de dança para não pisar no vestido",
     "Investimento em elegância, coordenação motora e paz nas fotos.",
     640,
     "Experiências",
     "A refined funny studio image of two tiny dance shoes carefully avoiding a small white fabric train, elegant wedding practice composition."
-  ),
-  gift(
-    "cota-nao-briguem-lua-mel",
-    "Cota 'não briguem na lua de mel'",
-    "Uma contribuição para manter o clima caribenho e a paz matrimonial.",
-    400,
-    "Presentes divertidos",
-    "A humorous elegant studio image of two tiny beach chairs facing each other peacefully with a miniature white flag between them, Caribbean mood."
   )
 ];
