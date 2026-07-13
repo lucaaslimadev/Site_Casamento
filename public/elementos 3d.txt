@@ -1,0 +1,470 @@
+Você está trabalhando no site de casamento de Anna Júlia & Lucas Lima.
+
+Objetivo geral:
+Melhorar o site atual mantendo a identidade visual premium, romântica, elegante e minimalista já existente. O site já possui uma estética muito boa com paleta bege/dourado, tipografia serifada, fotos do casal, hero com composição em arco, galeria, contagem regressiva e seção de presentes divertida.
+
+Quero que você implemente melhorias visuais e estruturais, adicionando 3D de forma sutil e premium, sem transformar o site em algo exagerado, pesado ou com cara de “site tech”. O 3D deve parecer romântico, delicado e cinematográfico.
+
+Antes de alterar:
+1. Analise a estrutura atual do projeto.
+2. Identifique se está usando Next.js App Router ou Pages Router.
+3. Identifique onde estão os componentes principais da home, galeria, countdown e presentes.
+4. Preserve ao máximo a arquitetura atual.
+5. Não quebre funcionalidades existentes de Pix, cartão, filtros, navegação, responsividade ou layout.
+6. Mantenha o site com performance excelente principalmente no mobile.
+
+Stack e bibliotecas a utilizar:
+- Next.js
+- React
+- TypeScript, se o projeto já estiver usando
+- Tailwind CSS, se o projeto já estiver usando
+- framer-motion para animações de entrada, scroll reveal, cards e transições suaves
+- three
+- @react-three/fiber
+- @react-three/drei
+- clsx ou cn utility já existente no projeto, se houver
+- lucide-react apenas se o projeto já usar ou se for necessário para pequenos ícones
+
+Instale, caso ainda não existam:
+npm install three @react-three/fiber @react-three/drei framer-motion
+
+Importante sobre 3D:
+- Os componentes 3D devem ser client components.
+- Usar dynamic import com ssr: false para cenas 3D em Next.js.
+- Não carregar 3D pesado no servidor.
+- Não usar modelos GLB pesados neste primeiro momento.
+- Criar elementos 3D com geometrias simples: alianças com torus, partículas, pétalas simples, planos/meshes leves e luzes suaves.
+- O 3D precisa ser decorativo e não deve atrapalhar leitura, botões ou fotos.
+- Em dispositivos mobile ou aparelhos mais fracos, a experiência deve continuar leve.
+- Respeitar prefers-reduced-motion. Se o usuário tiver redução de movimento ativada, desabilitar animações contínuas.
+
+Melhorias a implementar:
+
+==================================================
+1. HERO INICIAL COM 3D SUTIL
+==================================================
+
+O hero atual é uma das melhores partes do site. Não refaça do zero. Mantenha:
+- Nome: Anna Júlia & Lucas Lima
+- Data: 07 de novembro de 2026
+- Foto principal em destaque
+- Estilo premium bege/dourado
+- Botões principais
+
+Adicionar uma camada 3D sutil no hero:
+Criar um componente chamado, por exemplo:
+components/wedding-3d/HeroWeddingScene.tsx
+
+Esse componente deve renderizar:
+- Duas alianças 3D douradas usando torusGeometry.
+- Partículas douradas suaves ao fundo.
+- Algumas pétalas/flocos claros com movimento lento.
+- Luz ambiente suave.
+- Luz direcional quente.
+- Movimento muito discreto baseado no tempo.
+
+Estética:
+- Nada chamativo.
+- Nada girando rápido.
+- Nada com cor forte.
+- Usar tons próximos de dourado, champagne, ivory e bege.
+- A cena deve parecer uma camada atmosférica de luxo.
+
+Implementação:
+- Usar Canvas do @react-three/fiber.
+- Usar Float, Sparkles ou Points do @react-three/drei quando fizer sentido.
+- Criar as alianças com torusGeometry.
+- Usar material metálico com cor dourada/champagne:
+  metalness alto, roughness médio.
+- Posicionar a cena como absolute dentro do hero, com pointer-events-none.
+- Garantir que o texto e botões fiquem acima da cena com z-index.
+- A cena deve ser opcional e não quebrar se WebGL falhar.
+
+Exemplo de estrutura desejada:
+components/wedding-3d/
+  HeroWeddingScene.tsx
+  FloatingRings.tsx
+  GoldenParticles.tsx
+  useReducedMotionSafe.ts
+
+No hero:
+- Importar a cena com dynamic import:
+const HeroWeddingScene = dynamic(() => import("@/components/wedding-3d/HeroWeddingScene"), { ssr: false });
+
+- Renderizar:
+<div className="absolute inset-0 pointer-events-none opacity-70">
+  <HeroWeddingScene />
+</div>
+
+Garantir:
+- O 3D não pode cobrir o rosto dos noivos na foto.
+- Deve ficar mais concentrado nas bordas, especialmente no fundo do hero.
+
+==================================================
+2. SEÇÃO “VOCÊ ESTÁ CONVIDADO” COM CONVITE/ENVELOPE 3D
+==================================================
+
+Criar uma nova seção emocional entre o hero e a seção “Nossa história”, ou logo após a história, dependendo do fluxo atual.
+
+Título sugerido:
+“Você está convidado para o nosso sim”
+
+Texto sugerido:
+“Preparamos este espaço com carinho para compartilhar nossa história, os detalhes do grande dia e uma forma divertida de participar desse novo capítulo.”
+
+Adicionar um elemento visual com efeito 3D:
+Opção recomendada: criar um card/convite com efeito 3D usando CSS e framer-motion, não precisa ser uma cena Three.js pesada.
+
+Comportamento:
+- Um cartão elegante com monograma “A | L”.
+- Ao entrar na tela, o cartão aparece com leve rotação 3D.
+- No hover desktop, o cartão inclina suavemente conforme mouse.
+- No mobile, apenas animação de entrada sem hover complexo.
+- Pode simular um envelope aberto usando divs, sombras e pseudo-elementos.
+
+Criar componente:
+components/sections/InvitationSection.tsx
+components/ui/TiltCard.tsx
+
+Design:
+- Fundo bege claro.
+- Card ivory/branco quente.
+- Bordas finas douradas.
+- Sombra suave.
+- Tipografia serifada.
+- Pequeno selo com a data 07.11.26.
+
+Não usar 3D pesado aqui. CSS 3D + framer-motion é suficiente.
+
+==================================================
+3. MELHORAR A GALERIA COM PARALLAX E PROFUNDIDADE
+==================================================
+
+A galeria atual está bonita. Não refaça tudo.
+
+Adicionar:
+- Animações suaves de entrada nas fotos com framer-motion.
+- Efeito parallax leve no scroll, se possível.
+- Hover com leve scale, sombra e rotação mínima.
+- Ao clicar em uma foto, abrir em modal/lightbox elegante.
+
+Caso já exista lightbox, apenas melhorar.
+Caso não exista, criar um lightbox simples:
+components/gallery/GalleryLightbox.tsx
+
+Requisitos:
+- Ao clicar na imagem, abrir foto maior.
+- Botão de fechar.
+- Navegação por teclado: ESC fecha.
+- Não precisa criar carousel complexo agora.
+- No mobile, modal deve ocupar quase a tela toda.
+- Manter acessibilidade básica.
+
+Animação:
+- Entrada das fotos com opacity 0 -> 1 e y 24 -> 0.
+- Delay leve entre itens.
+- Evitar animações pesadas.
+
+==================================================
+4. CONTAGEM REGRESSIVA PREMIUM
+==================================================
+
+A seção atual “Faltam poucos dias para o nosso sim” está boa.
+
+Melhorar visualmente:
+- Adicionar fundo com leve textura/gradiente radial.
+- Adicionar pequenas partículas douradas ou brilho sutil, usando CSS ou framer-motion.
+- Não precisa usar Canvas aqui se já existir 3D no hero.
+- Os blocos de dias, horas, minutos e segundos podem ter:
+  - sombra mais premium;
+  - borda sutil;
+  - leve efeito de profundidade;
+  - animação pequena ao mudar número.
+
+Criar ou ajustar componente:
+components/sections/CountdownSection.tsx
+
+Requisitos:
+- Evitar layout shift quando os números mudarem.
+- Manter responsivo.
+- No mobile, os cards devem ficar bonitos em 2 colunas ou 4 colunas se couber.
+- Preservar a data correta: 07/11/2026.
+
+==================================================
+5. REDUZIR VISUALMENTE A LISTA DE PRESENTES
+==================================================
+
+Este é um ponto muito importante.
+
+Problema atual:
+A seção de presentes ficou muito longa visualmente. Ela domina grande parte da página e pode cansar o convidado.
+
+Objetivo:
+Transformar a loja de presentes em uma experiência mais organizada, elegante e menos cansativa.
+
+Não remover os presentes do sistema.
+Apenas mudar a forma de exibição inicial.
+
+Nova regra de exibição:
+- Mostrar inicialmente apenas 9 presentes.
+- Dar preferência a presentes marcados como destaque/featured.
+- Se não existir campo featured, criar lógica por ordem inicial ou adicionar propriedade featured nos dados.
+- Exibir botão “Ver todos os presentes”.
+- Ao clicar, exibir todos os presentes ou carregar mais de 9 em 9.
+- Melhor opção: botão “Mostrar mais presentes” carregando mais 9 por vez.
+- Também manter filtros por categoria.
+
+Categorias:
+Preservar as categorias existentes e organizar visualmente:
+- Todos
+- Presentes divertidos
+- Casa nova
+- Lua de mel
+- Experiências
+
+Comportamento desejado:
+- Ao entrar na seção, mostrar:
+  - Título
+  - Texto curto
+  - Filtros
+  - 9 cards
+  - Botão “Mostrar mais presentes”
+- Quando usuário clicar em uma categoria, resetar para os primeiros 9 daquela categoria.
+- Botão “Mostrar mais presentes” aparece apenas se houver mais itens naquela categoria.
+- Quando todos forem exibidos, esconder o botão ou mostrar texto discreto:
+  “Você chegou ao fim da nossa lojinha.”
+
+Criar/ajustar:
+components/gifts/GiftSection.tsx
+components/gifts/GiftGrid.tsx
+components/gifts/GiftCard.tsx
+components/gifts/GiftFilters.tsx
+
+Estado:
+const [selectedCategory, setSelectedCategory] = useState("todos")
+const [visibleCount, setVisibleCount] = useState(9)
+
+Ao mudar categoria:
+setSelectedCategory(category)
+setVisibleCount(9)
+
+Lista exibida:
+const filteredGifts = ...
+const visibleGifts = filteredGifts.slice(0, visibleCount)
+
+Botão:
+onClick={() => setVisibleCount(prev => prev + 9)}
+
+Importante:
+- Não deletar presentes.
+- Não remover links de Pix/cartão.
+- Não quebrar botões de pagamento.
+- Não alterar valores.
+- Não alterar textos engraçados sem necessidade.
+- Apenas melhorar a experiência.
+
+==================================================
+6. CARDS DE PRESENTES COM EFEITO 3D LEVE
+==================================================
+
+Não criar objeto 3D para cada presente, pois isso deixaria o site pesado.
+
+Aplicar efeito de profundidade via CSS/framer-motion:
+- Card com hover levantando levemente.
+- Imagem com scale suave.
+- Sombra mais elegante.
+- Leve inclinação 3D no desktop.
+- No mobile, apenas animação simples.
+
+Criar componente reutilizável:
+components/ui/PremiumTiltCard.tsx
+
+Regras:
+- Usar transform-style: preserve-3d;
+- perspective no container.
+- Movimento muito sutil.
+- Limitar rotateX/rotateY a no máximo 3 ou 4 graus.
+- Desativar tilt em telas touch/mobile.
+- Não afetar clique dos botões.
+
+GiftCard deve ficar:
+- Mais premium.
+- Com botão Pix em destaque.
+- Botão cartão mais discreto.
+- Imagem com proporção consistente.
+- Cards com mesma altura quando possível.
+- Evitar que títulos longos quebrem o layout.
+
+==================================================
+7. CRIAR SEÇÃO EMOCIONAL ANTES DOS PRESENTES
+==================================================
+
+Antes da loja de presentes, criar uma seção de transição mais emocional.
+
+Título:
+“A sua presença já é o nosso maior presente”
+
+Texto:
+“Mas, se você quiser participar da construção dessa nova fase, criamos uma lista leve e divertida com cotas simbólicas para nossa casa, lua de mel e momentos especiais.”
+
+CTA:
+“Ver presentes”
+
+Essa seção deve:
+- Ter uma foto bonita do casal ou detalhe visual elegante.
+- Ter layout em duas colunas no desktop.
+- No mobile, foto em cima e texto embaixo.
+- Usar fundo bege claro ou ivory.
+- Ajudar a suavizar a passagem da galeria para a parte financeira.
+
+Criar componente:
+components/sections/GiftIntroSection.tsx
+
+Adicionar âncora:
+O botão “Ver presentes” deve levar para #presentes.
+
+==================================================
+8. MELHORAR O RODAPÉ
+==================================================
+
+O rodapé atual é elegante, mas pode ser mais memorável.
+
+Adicionar frase final:
+“Nos vemos no nosso grande dia.”
+
+Ou:
+“Com amor, esperamos você para celebrar esse novo capítulo da nossa história.”
+
+Manter:
+- Monograma A | L
+- Nome Anna Júlia & Lucas Lima
+- Data
+- Links de navegação
+
+Opcional:
+- Adicionar uma textura sutil ou detalhe floral discreto.
+- Não deixar pesado.
+
+==================================================
+9. PERFORMANCE E RESPONSIVIDADE
+==================================================
+
+Requisitos obrigatórios:
+- Site precisa continuar excelente no mobile.
+- Não adicionar animações que causem travamento.
+- 3D apenas no hero, carregado dinamicamente.
+- CSS 3D/framer-motion nos demais pontos.
+- Usar lazy loading em imagens da galeria e presentes.
+- Usar next/image se o projeto já estiver com Next Image.
+- Definir sizes corretos nas imagens.
+- Garantir que o conteúdo principal apareça rápido mesmo que o 3D demore.
+- Evitar dependências desnecessárias.
+- Não usar GSAP neste momento, a menos que já exista no projeto.
+- Não usar Spline neste momento, para não depender de embed externo e não aumentar complexidade.
+
+Fallback:
+- Se WebGL não estiver disponível, o hero deve continuar bonito sem cena 3D.
+- O site não pode quebrar se o componente 3D falhar.
+- Renderizar apenas decoração CSS nesse caso.
+
+==================================================
+10. ACESSIBILIDADE
+==================================================
+
+Garantir:
+- Botões com aria-label quando necessário.
+- Modal da galeria fecha com ESC.
+- Imagens com alt apropriado.
+- Botões de pagamento continuam acessíveis.
+- Contraste suficiente no texto bege/dourado.
+- Animações respeitam prefers-reduced-motion.
+
+==================================================
+11. ORGANIZAÇÃO DO CÓDIGO
+==================================================
+
+Organize os novos componentes de forma limpa:
+
+components/
+  wedding-3d/
+    HeroWeddingScene.tsx
+    FloatingRings.tsx
+    GoldenParticles.tsx
+  sections/
+    InvitationSection.tsx
+    GiftIntroSection.tsx
+    CountdownSection.tsx
+  gifts/
+    GiftSection.tsx
+    GiftGrid.tsx
+    GiftCard.tsx
+    GiftFilters.tsx
+  gallery/
+    GalleryLightbox.tsx
+  ui/
+    PremiumTiltCard.tsx
+
+Caso o projeto já tenha outra estrutura, adapte mantendo o padrão existente.
+
+Não duplicar lógica desnecessariamente.
+Não espalhar dados em vários arquivos se já existir um arquivo de gifts.
+Se houver dados dos presentes em um array, manter centralizado.
+
+==================================================
+12. CRITÉRIOS DE ACEITE
+==================================================
+
+Ao final, o site deve cumprir:
+
+1. Hero continua elegante e agora possui detalhes 3D sutis.
+2. A cena 3D usa three + @react-three/fiber + @react-three/drei.
+3. O 3D é carregado via dynamic import com ssr false.
+4. O site não quebra sem WebGL.
+5. Existe uma seção de convite/convite 3D visual com CSS/framer-motion.
+6. Galeria ganhou animação, profundidade e lightbox.
+7. Countdown ficou mais premium.
+8. Antes dos presentes existe uma seção emocional dizendo que a presença já é o maior presente.
+9. A lista de presentes mostra inicialmente apenas 9 itens.
+10. Existe botão “Mostrar mais presentes” ou “Ver todos os presentes”.
+11. Filtros continuam funcionando.
+12. Ao trocar filtro, a contagem visível reseta para 9.
+13. Cards de presentes têm efeito premium/3D leve no hover desktop.
+14. Mobile continua limpo e rápido.
+15. Nenhum botão de Pix/cartão foi quebrado.
+16. Nenhum valor de presente foi alterado indevidamente.
+17. Footer ficou mais emocional.
+18. Código está limpo, componentizado e sem gambiarras.
+19. Rodar npm run lint e corrigir erros.
+20. Rodar npm run build e corrigir erros.
+
+==================================================
+13. TOM VISUAL DE REFERÊNCIA
+==================================================
+
+Manter estilo:
+- Casamento premium
+- Romântico
+- Bege, champagne, ivory, dourado suave
+- Tipografia serifada elegante
+- Movimento delicado
+- Luxo discreto
+- Nada neon
+- Nada futurista demais
+- Nada com cara de game
+- Nada que tire atenção das fotos do casal
+
+O 3D deve parecer:
+“camada cinematográfica romântica”
+e não:
+“efeito tecnológico chamativo”.
+
+==================================================
+14. ENTREGA FINAL
+==================================================
+
+Depois de implementar:
+1. Me explique brevemente o que foi alterado.
+2. Liste os arquivos criados/modificados.
+3. Informe quais bibliotecas foram instaladas.
+4. Informe se npm run lint e npm run build passaram.
+5. Caso algo não tenha sido possível, explique claramente o motivo.

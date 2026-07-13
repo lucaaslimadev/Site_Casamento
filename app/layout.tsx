@@ -18,7 +18,7 @@ const sans = Inter({
 export const metadata: Metadata = {
   title: "Anna Julia & Lucas Lima | 07 de Novembro de 2026",
   description:
-    "Site de casamento de Anna Julia e Lucas Lima, com detalhes do grande dia, confirmação de presença e lua de mel."
+    "Convite digital de casamento de Anna Julia e Lucas Lima, com detalhes do grande dia, contagem regressiva e cotas simbólicas para a lua de mel."
 };
 
 export default function RootLayout({
@@ -27,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${serif.variable} ${sans.variable}`}>
-      <body>{children}</body>
+    <html lang="pt-BR" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

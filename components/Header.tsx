@@ -1,37 +1,97 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
-import { navItems } from "@/lib/wedding-content";
+import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { couple, navItems } from "@/src/data/wedding";
 
 export function Header() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const isOverHero = !isScrolled && !isOpen;
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 28);
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <motion.header
-      className="fixed inset-x-0 top-0 z-50 border-b border-stone-900/10 bg-[#fbf7ef]/82 backdrop-blur-xl"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+        isOverHero
+          ? "border-transparent bg-transparent"
+          : "border-[#d7b98c]/25 bg-[#fbf7f0]/88 shadow-[0_12px_36px_rgba(61,47,37,0.06)] backdrop-blur-2xl"
+      }`}
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.65 }}
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a className="font-serif text-lg tracking-[0.16em] text-stone-800" href="#inicio">
-          AJ <span className="text-[#ad8750]">&</span> LL
+        <a
+          className={`font-serif text-2xl tracking-[0.12em] transition-colors duration-300 ${
+            isOverHero ? "text-[#fff9ef]" : "text-[#3d2f25]"
+          }`}
+          href="#inicio"
+          aria-label="Voltar ao início"
+        >
+          {couple.monogram}
         </a>
-        <div className="hidden items-center gap-8 text-[0.72rem] uppercase tracking-[0.24em] text-stone-700 md:flex">
+
+        <div className={`hidden items-center gap-7 text-[0.68rem] font-semibold uppercase tracking-[0.2em] transition-colors duration-300 lg:flex ${
+          isOverHero ? "text-[#fff9ef]/88" : "text-[#3d2f25]/78"
+        }`}>
           {navItems.map((item) => (
             <a className="nav-link" href={item.href} key={item.href}>
               {item.label}
             </a>
           ))}
         </div>
-        <a
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#b58a50]/30 text-[#9c743f] transition hover:bg-[#b58a50] hover:text-white md:h-auto md:w-auto md:rounded-none md:border-0 md:text-[0.72rem] md:uppercase md:tracking-[0.24em]"
-          href="#confirmar"
-          aria-label="Confirmar presença"
+
+        <button
+          className={`inline-flex h-10 w-10 items-center justify-center border transition duration-300 lg:hidden ${
+            isOverHero
+              ? "border-[#fff9ef]/38 bg-[#1f1a17]/18 text-[#fff9ef] backdrop-blur-sm hover:bg-[#1f1a17]/30"
+              : "border-[#d7b98c]/45 bg-[#fffaf3]/70 text-[#3d2f25] hover:bg-[#f3eadc]"
+          }`}
+          type="button"
+          aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setIsOpen((current) => !current)}
         >
-          <Heart className="h-4 w-4 md:hidden" strokeWidth={1.6} />
-          <span className="hidden md:inline">Confirmar presença</span>
-        </a>
+          {isOpen ? (
+            <X className="h-5 w-5" strokeWidth={1.4} />
+          ) : (
+            <Menu className="h-5 w-5" strokeWidth={1.4} />
+          )}
+        </button>
       </nav>
+
+      {isOpen ? (
+        <motion.div
+          id="mobile-navigation"
+          className="border-t border-[#d7b98c]/25 bg-[#fbf7f0]/96 px-5 py-5 shadow-[0_22px_60px_rgba(61,47,37,0.08)] backdrop-blur-2xl lg:hidden"
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          <div className="mx-auto grid max-w-7xl gap-1">
+            {navItems.map((item) => (
+              <a
+                className="border-b border-[#d7b98c]/18 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-[#3d2f25]/80"
+                href={item.href}
+                key={item.href}
+                onClick={() => setIsOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </motion.div>
+      ) : null}
     </motion.header>
   );
 }
