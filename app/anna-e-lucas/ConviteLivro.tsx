@@ -83,6 +83,8 @@ export function ConviteLivro() {
   const currentPageRef = useRef(0);
   const tapRef = useRef({ x: 0, y: 0, t: 0, moved: false, active: false });
   const lastFlipAtRef = useRef(0);
+  const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
+  const [isEnvelopeOpening, setIsEnvelopeOpening] = useState(false);
   const [currentPage, setCurrentPage] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
   const [isAudioAvailable, setIsAudioAvailable] = useState(false);
@@ -348,8 +350,44 @@ export function ConviteLivro() {
     }
   }
 
+  function openEnvelope() {
+    if (isEnvelopeOpening) {
+      return;
+    }
+
+    setIsEnvelopeOpening(true);
+    window.setTimeout(() => setIsEnvelopeOpen(true), 2700);
+  }
+
   return (
     <main className={styles.shell} aria-label="Convite de casamento Anna e Lucas">
+      {!isEnvelopeOpen ? (
+        <section
+          className={`${styles.envelopeStage} ${isEnvelopeOpening ? styles.envelopeStageOpening : ""}`}
+          aria-label="Abertura do convite"
+        >
+          <div className={`${styles.envelopeScene} ${isEnvelopeOpening ? styles.envelopeOpening : ""}`}>
+            <div className={styles.envelopeBackdrop} aria-hidden="true" />
+            <div className={styles.envelopeGlow} aria-hidden="true" />
+            <div className={styles.envelopeInterior} aria-hidden="true" />
+            <div className={styles.envelopeLetter} aria-hidden="true">
+              <img src={PAGES[0].src} alt="" />
+            </div>
+            <div className={styles.envelopeCard} aria-hidden="true" />
+            <div className={styles.envelopeFlap} aria-hidden="true" />
+            <button
+              className={styles.envelopeSeal}
+              type="button"
+              onClick={openEnvelope}
+              disabled={isEnvelopeOpening}
+              aria-label="Abrir convite de casamento de Anna e Lucas"
+            >
+              <span aria-hidden="true">A&amp;L</span>
+            </button>
+          </div>
+        </section>
+      ) : null}
+
       <div className={styles.topbar} aria-label="Informações do casamento">
         <p className={styles.names}>Anna e Lucas</p>
         <p className={styles.date}>07.11.2026 · 17:30</p>
