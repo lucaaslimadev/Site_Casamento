@@ -49,17 +49,6 @@ export function findGiftById(giftId: string, catalog: readonly Gift[] = gifts) {
 }
 
 export const gifts: Gift[] = [
-  {
-    ...gift(
-      "contribuicao-teste-um-real",
-      "Contribuição de teste",
-      "Cota temporária de R$ 1,00 para validarmos Pix e cartão antes da divulgação.",
-      1,
-      "Experiências",
-      "A single elegant golden coin with a small heart engraving, centered on a soft off-white studio background, premium minimal composition."
-    ),
-    image: "/gifts/engordar-porquinho.png"
-  },
   gift(
     "primeiro-lugar-fila-buffet",
     "Primeiro lugar na fila do buffet",

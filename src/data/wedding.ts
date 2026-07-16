@@ -1,4 +1,4 @@
-export const weddingDate = new Date("2026-11-07T18:00:00-03:00");
+export const weddingDate = new Date("2026-11-07T17:30:00-03:00");
 
 export const couple = {
   names: "Anna Julia & Lucas Lima",

@@ -41,7 +41,7 @@ export function WeddingDaySection() {
               <span className="event-meta-separator" aria-hidden="true" />
               <div className="event-meta-item">
                 <Clock3 aria-hidden="true" />
-                <span>18h00</span>
+                <span>17h30</span>
               </div>
             </div>
 

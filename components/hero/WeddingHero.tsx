@@ -72,7 +72,7 @@ export function WeddingHero() {
             07 de novembro de 2026
           </motion.p>
           <motion.p className="cinematic-hero-place" {...reveal(0.78)}>
-            Espaço Andriolli 1 · 18h00
+            Espaço Andriolli 1 · 17h30
           </motion.p>
 
           <motion.a className="cinematic-hero-cta" href="#historia" {...reveal(0.88)}>
