@@ -37,6 +37,20 @@ type PaymentResult = {
   pix?: { qrCode?: string; qrCodeBase64?: string };
 };
 
+function getBrickFormData(submission: unknown) {
+  if (
+    typeof submission === "object" &&
+    submission !== null &&
+    "formData" in submission &&
+    typeof submission.formData === "object" &&
+    submission.formData !== null
+  ) {
+    return submission.formData;
+  }
+
+  return submission;
+}
+
 export function GiftPaymentModal({ gift, onClose }: GiftPaymentModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const isLoadingRef = useRef(false);
@@ -130,14 +144,18 @@ export function GiftPaymentModal({ gift, onClose }: GiftPaymentModalProps) {
     }
   }
 
-  async function submitPayment(formData: unknown) {
+  async function submitPayment(submission: unknown) {
     if (!gift || !intent) return;
 
     setError("");
     const response = await fetch("/api/mercado-pago/process-payment", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ giftId: gift.id, externalReference: intent.externalReference, formData })
+      body: JSON.stringify({
+        giftId: gift.id,
+        externalReference: intent.externalReference,
+        formData: getBrickFormData(submission)
+      })
     });
     const data = (await response.json().catch(() => ({}))) as PaymentResult & { error?: string };
 
