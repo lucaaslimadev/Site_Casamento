@@ -1,10 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, LoaderCircle, ShieldCheck, X } from "lucide-react";
-import { useEffect, useId, useRef } from "react";
+import { initMercadoPago, Payment } from "@mercadopago/sdk-react";
+import { ArrowRight, CheckCircle2, LoaderCircle, ShieldCheck, X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { Gift } from "@/src/data/gifts";
-import { useMercadoPagoCheckout } from "@/src/hooks/useMercadoPagoCheckout";
 
 type GiftPaymentModalProps = {
   gift: Gift | null;
@@ -20,20 +20,43 @@ const currencyFormatter = new Intl.NumberFormat("pt-BR", {
 const focusableSelector =
   'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+const mercadoPagoPublicKey = process.env.NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY;
+
+if (mercadoPagoPublicKey) {
+  initMercadoPago(mercadoPagoPublicKey, { locale: "pt-BR" });
+}
+
+type PaymentIntent = {
+  externalReference: string;
+  amount: number;
+  giftId: string;
+};
+
+type PaymentResult = {
+  status?: string;
+  pix?: { qrCode?: string; qrCodeBase64?: string };
+};
+
 export function GiftPaymentModal({ gift, onClose }: GiftPaymentModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const isLoadingRef = useRef(false);
   const onCloseRef = useRef(onClose);
   const titleId = useId();
   const descriptionId = useId();
-  const { error, isLoading, reset, startCheckout } = useMercadoPagoCheckout();
+  const [intent, setIntent] = useState<PaymentIntent | null>(null);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [paymentResult, setPaymentResult] = useState<PaymentResult | null>(null);
   isLoadingRef.current = isLoading;
   onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!gift) return;
 
-    reset();
+    setIntent(null);
+    setError("");
+    setIsLoading(false);
+    setPaymentResult(null);
     const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -75,7 +98,57 @@ export function GiftPaymentModal({ gift, onClose }: GiftPaymentModalProps) {
       document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus();
     };
-  }, [gift, reset]);
+  }, [gift]);
+
+  async function preparePayment() {
+    if (!gift) return;
+    if (!mercadoPagoPublicKey) {
+      setError("O pagamento ainda não está configurado. Tente novamente mais tarde.");
+      return;
+    }
+
+    setIsLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/mercado-pago/create-payment-intent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ giftId: gift.id })
+      });
+      const data = (await response.json().catch(() => ({}))) as PaymentIntent & { error?: string };
+
+      if (!response.ok || !data.externalReference || data.giftId !== gift.id || data.amount !== gift.price) {
+        throw new Error(data.error || "Não foi possível preparar o pagamento.");
+      }
+
+      setIntent(data);
+    } catch (caughtError) {
+      setError(caughtError instanceof Error ? caughtError.message : "Não foi possível preparar o pagamento.");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  async function submitPayment(formData: unknown) {
+    if (!gift || !intent) return;
+
+    setError("");
+    const response = await fetch("/api/mercado-pago/process-payment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ giftId: gift.id, externalReference: intent.externalReference, formData })
+    });
+    const data = (await response.json().catch(() => ({}))) as PaymentResult & { error?: string };
+
+    if (!response.ok) {
+      const message = data.error || "Não foi possível processar o pagamento agora. Tente novamente.";
+      setError(message);
+      throw new Error(message);
+    }
+
+    setPaymentResult(data);
+  }
 
   return (
     <AnimatePresence>
@@ -133,34 +206,59 @@ export function GiftPaymentModal({ gift, onClose }: GiftPaymentModalProps) {
             <div id={descriptionId} className="mt-6 flex gap-3 text-sm leading-7 text-[#3d2f25]/72">
               <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-[#9f7441]" strokeWidth={1.5} aria-hidden="true" />
               <p>
-                O pagamento será processado com segurança pelo Mercado Pago. Você poderá escolher
-                Pix ou cartão na próxima etapa.
+                O pagamento acontece aqui no site, com segurança do Mercado Pago. Escolha Pix ou
+                cartão para concluir sua contribuição.
               </p>
             </div>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-[1fr_auto]">
-              <button
-                className="button-primary w-full"
-                type="button"
-                disabled={isLoading}
-                onClick={() => startCheckout(gift.id)}
-              >
-                {isLoading ? (
-                  <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
-                ) : (
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                )}
-                {isLoading ? "Abrindo pagamento…" : "Continuar para o pagamento"}
-              </button>
-              <button
-                className="button-secondary w-full sm:w-auto"
-                type="button"
-                disabled={isLoading}
-                onClick={onClose}
-              >
-                Voltar
-              </button>
-            </div>
+            {!intent && !paymentResult ? (
+              <div className="mt-7 grid gap-3 sm:grid-cols-[1fr_auto]">
+                <button className="button-primary w-full" type="button" disabled={isLoading} onClick={preparePayment}>
+                  {isLoading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                  {isLoading ? "Preparando pagamento…" : "Escolher forma de pagamento"}
+                </button>
+                <button className="button-secondary w-full sm:w-auto" type="button" disabled={isLoading} onClick={onClose}>
+                  Voltar
+                </button>
+              </div>
+            ) : null}
+
+            {intent && !paymentResult ? (
+              <div className="mt-7 border-t border-[#d7b98c]/35 pt-6">
+                <Payment
+                  initialization={{ amount: intent.amount }}
+                  customization={{
+                    paymentMethods: {
+                      maxInstallments: 12,
+                      creditCard: "all",
+                      debitCard: "all",
+                      bankTransfer: "all",
+                      types: { excluded: ["ticket", "atm"] }
+                    }
+                  }}
+                  locale="pt-BR"
+                  onSubmit={submitPayment}
+                  onError={() => setError("Não foi possível carregar as formas de pagamento. Tente novamente.")}
+                />
+              </div>
+            ) : null}
+
+            {paymentResult ? (
+              <div className="mt-7 border border-[#b99766]/45 bg-[#fffaf3] p-5 text-center">
+                <CheckCircle2 className="mx-auto h-7 w-7 text-[#8e6a3b]" strokeWidth={1.4} aria-hidden="true" />
+                <p className="mt-3 font-serif text-2xl text-[#1f1a17]">
+                  {paymentResult.status === "approved" ? "Pagamento confirmado" : "Pagamento em processamento"}
+                </p>
+                {paymentResult.pix?.qrCodeBase64 ? (
+                  <>
+                    <img className="mx-auto mt-5 h-44 w-44" src={`data:image/png;base64,${paymentResult.pix.qrCodeBase64}`} alt="QR Code Pix" />
+                    <p className="mt-4 text-sm leading-6 text-[#3d2f25]/72">Escaneie o QR Code ou copie o código Pix abaixo.</p>
+                    <textarea className="mt-3 w-full border border-[#d7b98c]/45 bg-white p-3 text-xs text-[#3d2f25]" readOnly value={paymentResult.pix.qrCode ?? ""} aria-label="Código Pix copia e cola" />
+                  </>
+                ) : null}
+                <button className="button-secondary mt-5" type="button" onClick={onClose}>Fechar</button>
+              </div>
+            ) : null}
 
             <p className="mt-5 min-h-6 text-sm leading-6 text-[#9b3f35]" role="status" aria-live="polite">
               {error}

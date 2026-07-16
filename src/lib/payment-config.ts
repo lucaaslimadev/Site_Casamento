@@ -36,7 +36,7 @@ export function getPublicSiteUrl(environment: SiteUrlEnvironment = process.env) 
   const isLocalhost = siteUrl.hostname === "localhost" || siteUrl.hostname === "127.0.0.1";
 
   if (siteUrl.protocol !== "https:" || isLocalhost) {
-    throw new Error("A aplicação precisa de uma URL pública HTTPS para o Checkout Pro.");
+    throw new Error("A aplicação precisa de uma URL pública HTTPS para o pagamento.");
   }
 
   siteUrl.pathname = siteUrl.pathname.replace(/\/$/, "");

@@ -54,25 +54,26 @@ Cada item tem:
 - `category`: filtro do carrossel.
 - `image`: caminho público da imagem.
 - `imagePrompt`: prompt usado pelo gerador.
-- `active`: impede a criação de novas preferências quando estiver como `false`.
+- `active`: impede a criação de novos pagamentos quando estiver como `false`.
 
-## Pagamentos com Mercado Pago Checkout Pro
+## Pagamentos com Mercado Pago Checkout Bricks
 
-A loja usa o Checkout Pro hospedado pelo Mercado Pago. O navegador envia somente o `giftId`; nome,
-descrição e preço são lidos novamente no servidor a partir de `src/data/gifts.ts`.
+A loja usa o Checkout Transparente com o Payment Brick do Mercado Pago. Pix e cartão são exibidos
+dentro do modal do site. O navegador envia somente o `giftId` e os dados tokenizados pelo Brick;
+nome, descrição e preço são lidos novamente no servidor a partir de `src/data/gifts.ts`.
 
 Fluxo implementado:
 
 1. o convidado escolhe uma cota e confirma no modal;
-2. `POST /api/mercado-pago/create-preference` valida o catálogo e cria o registro no Supabase;
-3. a preferência é criada no Mercado Pago e seu identificador é salvo no mesmo registro;
-4. o convidado é redirecionado ao ambiente seguro do Mercado Pago;
-5. o Mercado Pago retorna para uma página de sucesso, pendência ou erro;
+2. `POST /api/mercado-pago/create-payment-intent` valida o catálogo e cria a tentativa no Supabase;
+3. o Payment Brick coleta Pix ou cartão de forma segura no navegador;
+4. `POST /api/mercado-pago/process-payment` confere novamente a cota, valor e referência antes de criar o pagamento;
+5. para Pix, o QR Code e o código copia-e-cola são exibidos no próprio modal;
 6. `POST /api/mercado-pago/webhook` valida `x-signature` e consulta o pagamento autenticado;
 7. valor, moeda, metadata e referência são comparados com o catálogo e o registro do Supabase;
 8. o status e os dados mínimos do pagamento são atualizados de forma idempotente.
 
-As páginas de retorno são informativas. A chegada a `/presentes/sucesso` não aprova pagamentos.
+O webhook é a fonte de verdade para o status final do pagamento.
 
 ### Variáveis de ambiente
 
@@ -82,6 +83,7 @@ Copie `.env.example` para `.env.local` e preencha localmente:
 SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
 MERCADO_PAGO_ACCESS_TOKEN=
+NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY=
 MERCADO_PAGO_WEBHOOK_SECRET=
 MERCADO_PAGO_ENVIRONMENT=test
 NEXT_PUBLIC_SITE_URL=https://URL-PUBLICA-HTTPS.com
@@ -90,22 +92,23 @@ NEXT_PUBLIC_SITE_URL=https://URL-PUBLICA-HTTPS.com
 - `SUPABASE_URL`: Project URL do projeto Supabase.
 - `SUPABASE_SERVICE_ROLE_KEY`: chave administrativa usada somente pelo servidor.
 - `MERCADO_PAGO_ACCESS_TOKEN`: token privado da aplicação.
+- `NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY`: chave pública usada exclusivamente para inicializar o Payment Brick.
 - `MERCADO_PAGO_WEBHOOK_SECRET`: assinatura secreta da configuração de Webhooks.
 - `NEXT_PUBLIC_SITE_URL`: domínio público HTTPS, sem barra no final.
-- `MERCADO_PAGO_ENVIRONMENT=test`: usa `sandbox_init_point`; remova ou altere em produção.
+- `MERCADO_PAGO_ENVIRONMENT=test`: identifica o ambiente de homologação; use `production` em produção.
 
 Nunca prefixe tokens ou segredos com `NEXT_PUBLIC_`. O `.env.local` é ignorado pelo Git.
 
 O exemplo mantém `http://localhost:3000` apenas como referência de desenvolvimento. O Mercado Pago
-não aceita localhost em `back_urls` ou `notification_url`, e a API do projeto recusa a criação de uma
-preferência enquanto uma URL pública HTTPS não estiver configurada. Para testes locais, use um túnel
+não aceita localhost em `notification_url`, e a API do projeto recusa a criação de um
+pagamento enquanto uma URL pública HTTPS não estiver configurada. Para testes locais, use um túnel
 HTTPS temporário somente se você decidir configurá-lo; nenhum túnel é iniciado automaticamente.
 
 ### Obter credenciais e configurar o Webhook
 
 1. Acesse o [Mercado Pago Developers](https://www.mercadopago.com.br/developers/).
-2. Abra **Suas integrações** e selecione ou crie uma aplicação de Checkout Pro.
-3. Em **Credenciais**, copie primeiro o Access Token de teste para o ambiente local.
+2. Abra **Suas integrações** e selecione ou crie uma aplicação de Checkout Bricks.
+3. Em **Credenciais**, copie a Public Key e o Access Token de teste para o ambiente local.
 4. Abra **Webhooks > Configurar notificações**.
 5. Cadastre `https://SEU-DOMINIO.com/api/mercado-pago/webhook` na aba de testes.
 6. Ative notificações de pagamentos e salve.
@@ -216,6 +219,7 @@ Variáveis obrigatórias na Vercel:
 SUPABASE_URL
 SUPABASE_SERVICE_ROLE_KEY
 MERCADO_PAGO_ACCESS_TOKEN
+NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY
 MERCADO_PAGO_WEBHOOK_SECRET
 MERCADO_PAGO_ENVIRONMENT
 NEXT_PUBLIC_SITE_URL

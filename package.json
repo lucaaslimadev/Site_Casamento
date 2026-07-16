@@ -11,6 +11,7 @@
     "generate:gifts-images": "tsx scripts/generate-gift-images.ts"
   },
   "dependencies": {
+    "@mercadopago/sdk-react": "^1.0.7",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@supabase/supabase-js": "^2.110.3",
