@@ -225,6 +225,20 @@ export function GiftPaymentModal({ gift, onClose }: GiftPaymentModalProps) {
 
             {intent && !paymentResult ? (
               <div className="mt-7 border-t border-[#d7b98c]/35 pt-6">
+                <div className="mb-5 border border-[#d7b98c]/30 bg-[#fffaf3]/80 p-4 text-sm leading-6 text-[#3d2f25]/75">
+                  <p className="font-medium text-[#3d2f25]">Como funciona</p>
+                  <ul className="mt-2 grid gap-2 pl-5 marker:text-[#9f7441]">
+                    <li>
+                      <strong>Pix:</strong> informe o e-mail apenas para identificação. Ao clicar em
+                      “Pagar”, o QR Code e o código copia-e-cola aparecem aqui mesmo — sem esperar
+                      um e-mail.
+                    </li>
+                    <li>
+                      <strong>Cartão:</strong> escolha essa opção, preencha os dados e selecione as
+                      parcelas disponíveis. “Pagar” só confirma a contribuição depois dessa etapa.
+                    </li>
+                  </ul>
+                </div>
                 <Payment
                   initialization={{ amount: intent.amount }}
                   customization={{
