@@ -8,7 +8,6 @@ import { AnimatedSection } from "./AnimatedSection";
 import { GiftCard } from "./GiftCard";
 import { GiftPaymentModal } from "./GiftPaymentModal";
 
-const giftsPerPage = 9;
 const featuredGiftIds = [
   "primeiro-lugar-fila-buffet",
   "rolo-macarrao-emergencias",
@@ -35,7 +34,6 @@ function BotanicalSprig({ side }: { side: "left" | "right" }) {
 
 export function GiftsSection() {
   const [activeCategory, setActiveCategory] = useState<(typeof giftCategories)[number]>("Todos");
-  const [visibleCount, setVisibleCount] = useState(giftsPerPage);
   const [selectedGift, setSelectedGift] = useState<Gift | null>(null);
 
   const filteredGifts = useMemo(() => {
@@ -54,15 +52,8 @@ export function GiftsSection() {
       : orderedGifts.filter((gift) => gift.category === activeCategory);
   }, [activeCategory]);
 
-  const visibleGifts = useMemo(
-    () => filteredGifts.slice(0, visibleCount),
-    [filteredGifts, visibleCount]
-  );
-  const hasMoreGifts = visibleCount < filteredGifts.length;
-
   function handleCategoryChange(category: (typeof giftCategories)[number]) {
     setActiveCategory(category);
-    setVisibleCount(giftsPerPage);
   }
 
   return (
@@ -122,32 +113,24 @@ export function GiftsSection() {
 
         <div className="gift-list-summary" aria-live="polite">
           <span />
-          <p>{visibleGifts.length} de {filteredGifts.length} presentes na lista</p>
+          <p>
+            {activeCategory === "Todos"
+              ? `Explore todos os ${filteredGifts.length} presentes da nossa lista`
+              : `${filteredGifts.length} presentes em ${activeCategory}`}
+          </p>
           <span />
         </div>
 
         <motion.div layout className="gift-list-grid mt-10">
-          {visibleGifts.map((gift) => (
+          {filteredGifts.map((gift) => (
             <GiftCard gift={gift} key={gift.id} onPresent={setSelectedGift} />
           ))}
         </motion.div>
 
         <div className="mt-12 flex flex-col items-center gap-4 text-center">
-          {hasMoreGifts ? (
-            <button
-              className="button-secondary"
-              type="button"
-              onClick={() =>
-                setVisibleCount((current) => Math.min(current + giftsPerPage, filteredGifts.length))
-              }
-            >
-              Mostrar mais presentes
-            </button>
-          ) : (
-            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#9a713e]">
-              Você chegou ao fim da nossa lojinha.
-            </p>
-          )}
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#9a713e]">
+            Escolha o presente que mais combina com você.
+          </p>
         </div>
       </div>
 
