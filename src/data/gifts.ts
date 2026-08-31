@@ -49,6 +49,39 @@ export function findGiftById(giftId: string, catalog: readonly Gift[] = gifts) {
 }
 
 export const gifts: Gift[] = [
+  {
+    ...gift(
+      "seguranca-pai-noiva",
+      "Segurança para o pai da noiva não beber antes da cerimônia",
+      "Um reforço de elegância para manter o discurso emocionante e o copo sempre sob supervisão.",
+      1378.1,
+      "Presentes divertidos",
+      "A miniature brass security barrier protecting a crystal water tumbler with a gold bow tie, premium humorous wedding product photography."
+    ),
+    image: "/gifts/seguranca-pai-noiva.png"
+  },
+  {
+    ...gift(
+      "amo-voces-gastei-toda-grana-look",
+      "Amo vocês, mas gastei toda grana no look",
+      "Uma contribuição cheia de estilo para quem já entregou tudo na produção do grande dia.",
+      510,
+      "Presentes divertidos",
+      "Red satin heels and a small gold coin purse, premium humorous wedding product photography."
+    ),
+    image: "/gifts/amo-voces-look.png"
+  },
+  {
+    ...gift(
+      "adicional-bar-drinks-ate-amanhecer",
+      "Adicional de horas pro bar de drinks ficar até amanhecer",
+      "Para que os brindes, as histórias e a pista tenham tempo de sobra para render memórias.",
+      4828.52,
+      "Experiências",
+      "Polished brass cocktail shaker, crystal coupe and elegant clock, premium wedding product photography."
+    ),
+    image: "/gifts/bar-drinks-ate-amanhecer.png"
+  },
   gift(
     "primeiro-lugar-fila-buffet",
     "Primeiro lugar na fila do buffet",
