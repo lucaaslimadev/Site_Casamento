@@ -2,7 +2,6 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { CheckoutRequestError } from "@/src/lib/mercado-pago-checkout";
 import { createBrickPaymentIntent } from "@/src/lib/mercado-pago-bricks";
-import { getGiftPaymentRepository } from "@/src/lib/repositories/gift-payment-repository.server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,8 +16,7 @@ export async function POST(request: Request) {
   try {
     const result = await createBrickPaymentIntent({
       payload: await request.json(),
-      uuid: randomUUID(),
-      paymentRepository: getGiftPaymentRepository()
+      uuid: randomUUID()
     });
     return NextResponse.json(result, { status: 201, headers: noStoreHeaders });
   } catch (error) {

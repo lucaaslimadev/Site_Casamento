@@ -164,11 +164,12 @@ test("não regride approved para pending, mas permite refunded", () => {
   assert.equal(shouldApplyPaymentStatus("approved", "refunded"), true);
 });
 
-test("webhook desconhecido não cria registro", async () => {
+test("webhook recupera pagamento válido que foi criado enquanto o banco estava indisponível", async () => {
   const repository = new MemoryGiftPaymentRepository([]);
   const result = await persistPaymentFromWebhook(payment("approved"), repository);
-  assert.equal(result.outcome, "unknown_reference");
-  assert.equal(repository.rows.size, 0);
+  assert.equal(result.outcome, "updated");
+  assert.equal(repository.rows.size, 1);
+  assert.equal(repository.rows.get(reference)?.status, "approved");
 });
 
 test("paymentId já ligado a outra referência é rejeitado", async () => {

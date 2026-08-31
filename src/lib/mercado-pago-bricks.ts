@@ -6,7 +6,6 @@ import {
   resolveGiftForCheckout
 } from "@/src/lib/mercado-pago-checkout";
 import { isValidExternalReference, parseGiftIdFromExternalReference } from "@/src/lib/payment-reference";
-import type { GiftPaymentRepository } from "@/src/lib/repositories/gift-payment-repository";
 
 type UnknownRecord = Record<string, unknown>;
 
@@ -68,25 +67,15 @@ function getGiftFromReference(externalReference: string, giftId: string, catalog
 export async function createBrickPaymentIntent({
   payload,
   uuid,
-  paymentRepository,
   catalog = gifts
 }: {
   payload: unknown;
   uuid: string;
-  paymentRepository: Pick<GiftPaymentRepository, "createGiftPayment">;
   catalog?: readonly Gift[];
 }) {
   const giftId = readGiftId(payload);
   const gift = resolveGiftForCheckout(giftId, catalog);
   const externalReference = createExternalReference(gift.id, uuid);
-
-  await paymentRepository.createGiftPayment({
-    giftId: gift.id,
-    giftName: gift.title,
-    giftPrice: gift.price,
-    externalReference,
-    currencyId: "BRL"
-  });
 
   return { externalReference, amount: gift.price, giftId: gift.id };
 }
@@ -94,12 +83,10 @@ export async function createBrickPaymentIntent({
 export async function buildBrickPayment({
   payload,
   siteUrl,
-  paymentRepository,
   catalog = gifts
 }: {
   payload: unknown;
   siteUrl: string;
-  paymentRepository: Pick<GiftPaymentRepository, "findGiftPaymentByExternalReference">;
   catalog?: readonly Gift[];
 }) {
   if (!isRecord(payload) || !isRecord(payload.formData)) {
@@ -109,11 +96,6 @@ export async function buildBrickPayment({
   const externalReference = readString(payload.externalReference, "PAYMENT_REFERENCE", 180);
   const giftId = readGiftId({ giftId: payload.giftId });
   const gift = getGiftFromReference(externalReference, giftId, catalog);
-  const storedPayment = await paymentRepository.findGiftPaymentByExternalReference(externalReference);
-
-  if (!storedPayment || storedPayment.gift_id !== gift.id || storedPayment.gift_price !== gift.price) {
-    throw new CheckoutRequestError("A sessão de pagamento expirou. Tente novamente.", 409, "PAYMENT_SESSION_NOT_FOUND");
-  }
 
   const formData = payload.formData;
   const paymentMethodId = readString(formData.payment_method_id, "PAYMENT_METHOD", 80);

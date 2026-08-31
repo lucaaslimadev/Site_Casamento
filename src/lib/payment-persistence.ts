@@ -3,6 +3,7 @@ import {
   verifyPaymentAgainstCatalog,
   type MercadoPagoPayment
 } from "@/src/lib/mercado-pago-webhook";
+import { gifts } from "@/src/data/gifts";
 import type { GiftPaymentRepository } from "@/src/lib/repositories/gift-payment-repository";
 
 export type PersistPaymentResult =
@@ -30,16 +31,32 @@ export async function persistPaymentFromWebhook(
     };
   }
 
-  const storedPayment = await repository.findGiftPaymentByExternalReference(
-    verification.externalReference
-  );
+  let storedPayment = await repository.findGiftPaymentByExternalReference(verification.externalReference);
 
   if (!storedPayment) {
-    return {
-      outcome: "unknown_reference",
-      externalReference: verification.externalReference,
-      paymentId: verification.paymentId
-    };
+    const gift = gifts.find((item) => item.id === verification.giftId);
+
+    if (!gift) {
+      return {
+        outcome: "unknown_reference",
+        externalReference: verification.externalReference,
+        paymentId: verification.paymentId
+      };
+    }
+
+    try {
+      storedPayment = await repository.createGiftPayment({
+        giftId: gift.id,
+        giftName: gift.title,
+        giftPrice: gift.price,
+        externalReference: verification.externalReference,
+        currencyId: "BRL"
+      });
+    } catch {
+      // Um webhook ou a resposta síncrona pode criar o mesmo registro em paralelo.
+      storedPayment = await repository.findGiftPaymentByExternalReference(verification.externalReference);
+      if (!storedPayment) throw new Error("Não foi possível recuperar o registro do pagamento.");
+    }
   }
 
   const recordIssues: string[] = [];
