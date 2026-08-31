@@ -52,7 +52,7 @@ export const gifts: Gift[] = [
   {
     ...gift(
       "seguranca-pai-noiva",
-      "Segurança para o pai da noiva não beber antes da cerimônia",
+      "Segurança para o pai da noiva não beber antes do casamento",
       "Um reforço de elegância para manter o discurso emocionante e o copo sempre sob supervisão.",
       1378.1,
       "Presentes divertidos",
